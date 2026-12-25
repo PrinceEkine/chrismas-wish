@@ -12,6 +12,7 @@ import { WelcomeScreen } from './components/WelcomeScreen';
 import { NameEntryScreen } from './components/NameEntryScreen';
 import { SpecialExperience } from './components/SpecialExperience';
 import { OrdinaryExperience } from './components/OrdinaryExperience';
+import { OwnerWishesModal } from './components/OwnerWishesModal';
 
 type AppStage = 'welcome' | 'name-entry' | 'special' | 'ordinary';
 
@@ -20,6 +21,7 @@ export default function App() {
   const [visitorName, setVisitorName] = useState('');
   const [isPlaying, setIsPlaying] = useState(false);
   const [userMuted, setUserMuted] = useState(false);
+  const [wishesInboxOpen, setWishesInboxOpen] = useState(false);
 
   // Stop audio cleanly on unmount
   useEffect(() => {
@@ -108,11 +110,26 @@ export default function App() {
         )}
       </main>
 
-      <footer className="relative z-20 border-t border-[#D9B56F]/15 py-8 text-center">
-        <p className="text-xs tracking-[0.2em] uppercase text-[#CFC8BA]/65">
+      <footer className="relative z-20 border-t border-[#D9B56F]/15 px-4 py-8 text-center">
+        <p className="text-xs tracking-[0.2em] uppercase text-[#CFC8BA]/75">
           Made with warmth for Christmas 2026
         </p>
+        <p className="mt-2 font-display text-base text-[#E6C885]">
+          Made by Prince Dagogo Ekine
+        </p>
+        <button
+          type="button"
+          onClick={() => setWishesInboxOpen(true)}
+          className="mt-3 text-[11px] tracking-[0.18em] uppercase text-[#CFC8BA]/55 underline-offset-4 transition-colors hover:text-[#F0D9A8] hover:underline cursor-pointer"
+        >
+          Collected Wishes
+        </button>
       </footer>
+
+      <OwnerWishesModal
+        open={wishesInboxOpen}
+        onClose={() => setWishesInboxOpen(false)}
+      />
     </div>
   );
 }

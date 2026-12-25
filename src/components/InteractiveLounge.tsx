@@ -19,6 +19,7 @@ import {
 } from '../data/messages';
 import { holidayAudio } from '../lib/audio';
 import { downloadPersonalizedCard } from '../lib/cardCanvas';
+import { submitWishToFirestore, WISH_TEXT_MAX } from '../lib/firebase';
 import { PerspectiveCard3D } from './PerspectiveCard3D';
 
 interface InteractiveLoungeProps {
@@ -48,9 +49,11 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
   // 2. Interactive ornament state
   const [activeOrnamentId, setActiveOrnamentId] = useState<string>(INTERACTIVE_ORNAMENTS[0].id);
 
-  // 3. Personal wish writer (purely local, never transmitted externally)
+  // 3. Personal wish writer (saved to Firestore + local copy for the sender)
   const [wishText, setWishText] = useState('');
   const [wishError, setWishError] = useState('');
+  const [wishSaving, setWishSaving] = useState(false);
+  const [wishSavedNotice, setWishSavedNotice] = useState('');
   const [wishes, setWishes] = useState<SavedWish[]>([]);
 
   // 4. Personalized greeting card customization
@@ -99,25 +102,37 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
     holidayAudio.playChime(index);
   };
 
-  const handleSaveWish = (e: React.FormEvent) => {
+  const handleSaveWish = async (e: React.FormEvent) => {
     e.preventDefault();
-    const cleaned = wishText.trim();
+    const cleaned = wishText.trim().slice(0, WISH_TEXT_MAX);
     if (!cleaned) {
       setWishError('Write a wish first before sealing it under the tree.');
       return;
     }
     setWishError('');
-    holidayAudio.playChime(2);
-    const entry: SavedWish = {
-      id: `${Date.now()}`,
-      text: cleaned,
-      createdAt: new Date().toLocaleDateString(undefined, {
-        month: 'short',
-        day: 'numeric',
-      }),
-    };
-    persistWishes([entry, ...wishes].slice(0, 8));
-    setWishText('');
+    setWishSavedNotice('');
+    setWishSaving(true);
+
+    try {
+      const remoteId = await submitWishToFirestore(recipientName, cleaned);
+      holidayAudio.playChime(2);
+      const entry: SavedWish = {
+        id: remoteId,
+        text: cleaned,
+        createdAt: new Date().toLocaleDateString(undefined, {
+          month: 'short',
+          day: 'numeric',
+        }),
+      };
+      persistWishes([entry, ...wishes].slice(0, 8));
+      setWishText('');
+      setWishSavedNotice('Your wish has been sealed and saved.');
+      window.setTimeout(() => setWishSavedNotice(''), 4200);
+    } catch {
+      setWishError('Could not save your wish right now. Please try again in a moment.');
+    } finally {
+      setWishSaving(false);
+    }
   };
 
   const handleDeleteWish = (id: string) => {
@@ -532,11 +547,11 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
                 Write Your Christmas Wish
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#CFC8BA]">
-                Seal a quiet hope, prayer, or dream for the year ahead. Wishes stay privately on
-                this device and are never uploaded anywhere.
+                Seal a quiet hope, prayer, or dream for the year ahead. Your wish is kept private
+                and only visible to the creator of this page.
               </p>
 
-              <form onSubmit={handleSaveWish} className="mt-6 space-y-4">
+              <form onSubmit={(e) => void handleSaveWish(e)} className="mt-6 space-y-4">
                 <div>
                   <label htmlFor="personal-wish" className="sr-only">
                     Write your Christmas wish
@@ -547,26 +562,30 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
                     onChange={(e) => {
                       setWishText(e.target.value);
                       if (wishError) setWishError('');
+                      if (wishSavedNotice) setWishSavedNotice('');
                     }}
                     rows={4}
-                    maxLength={280}
+                    maxLength={WISH_TEXT_MAX}
                     placeholder="Write something you are hoping for this Christmas or in the new year..."
                     className="w-full resize-none rounded-2xl border border-[#D9B56F]/30 bg-[#041912] px-5 py-4 text-sm leading-relaxed text-[#FAF5EB] placeholder:text-[#98A49B] transition-colors focus:border-[#D9B56F] focus:outline-none focus:ring-2 focus:ring-[#D9B56F]/40"
                   />
-                  <div className="mt-1.5 flex items-center justify-between text-xs">
-                    <span className="text-[#F2A6AB]">{wishError}</span>
-                    <span className="text-[#CFC8BA]/70 tabular-nums">
-                      {wishText.length}/280
+                  <div className="mt-1.5 flex items-center justify-between gap-3 text-xs">
+                    <span className={wishError ? 'text-[#F2A6AB]' : 'text-[#F0D9A8]'}>
+                      {wishError || wishSavedNotice}
+                    </span>
+                    <span className="shrink-0 text-[#CFC8BA]/70 tabular-nums">
+                      {wishText.length}/{WISH_TEXT_MAX}
                     </span>
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#D9B56F]/60 bg-[#0E3A2B] px-6 py-2.5 text-sm font-medium text-[#FAF5EB] transition-all hover:bg-[#144B38] hover:border-[#F0D9A8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9B56F] whitespace-nowrap cursor-pointer"
+                  disabled={wishSaving}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#D9B56F]/60 bg-[#0E3A2B] px-6 py-2.5 text-sm font-medium text-[#FAF5EB] transition-all hover:bg-[#144B38] hover:border-[#F0D9A8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9B56F] disabled:opacity-60 whitespace-nowrap cursor-pointer"
                 >
                   <Sparkles className="h-4 w-4 text-[#D9B56F]" aria-hidden="true" />
-                  <span>Seal My Wish</span>
+                  <span>{wishSaving ? 'Sealing Wish...' : 'Seal My Wish'}</span>
                 </button>
               </form>
 
