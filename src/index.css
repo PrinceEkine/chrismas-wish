@@ -22,12 +22,29 @@
     background-color: #041A13;
     color: #FAF5EB;
     font-family: var(--font-sans);
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(217, 181, 111, 0.35) #041A13;
   }
 
   body {
     min-height: 100svh;
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #041A13;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #041A13;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(217, 181, 111, 0.35);
+    border-radius: 9999px;
   }
 
   h1, h2, h3, .font-display {

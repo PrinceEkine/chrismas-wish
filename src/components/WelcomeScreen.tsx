@@ -11,7 +11,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onOpenSurprise }) 
 
   return (
     <section
-      className="relative flex min-h-svh w-full items-center overflow-hidden pt-20 pb-12"
+      className="relative flex min-h-svh w-full items-center overflow-hidden pt-16 pb-10 sm:pt-20 sm:pb-12"
       aria-label="Christmas Welcome"
     >
       {/* Full-bleed dark emerald salon backdrop */}
@@ -36,17 +36,17 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onOpenSurprise }) 
         }}
       />
 
-      <div className="relative z-20 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 sm:px-8 lg:grid-cols-12 lg:gap-8">
+      <div className="relative z-20 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:gap-10 sm:px-8 lg:grid-cols-12 lg:gap-8">
         {/* Left column: Focal editorial typography */}
         <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:col-span-6 lg:items-start lg:text-left">
-          <p className="animate-fade-in-up text-xs font-medium uppercase tracking-[0.26em] text-[#E6C885]">
+          <p className="animate-fade-in-up text-[11px] font-medium uppercase tracking-[0.22em] text-[#E6C885] sm:text-xs sm:tracking-[0.26em]">
             Season of Warmth · December 2026
           </p>
 
           <h1
-            className="animate-fade-in-up mt-5 font-display font-medium leading-[1.08] tracking-[-0.015em] text-[#FAF5EB]"
+            className="animate-fade-in-up mt-3.5 font-display font-medium leading-[1.09] tracking-[-0.015em] text-[#FAF5EB] sm:mt-5"
             style={{
-              fontSize: 'clamp(2.45rem, 4.8vw, 4.25rem)',
+              fontSize: 'clamp(2.05rem, 4.8vw, 4.25rem)',
               animationDelay: '100ms',
             }}
           >
@@ -54,7 +54,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onOpenSurprise }) 
           </h1>
 
           <p
-            className="animate-fade-in-up mt-6 max-w-xl text-base leading-relaxed text-[#E3DDD0]/90 sm:text-lg"
+            className="animate-fade-in-up mt-4 max-w-xl text-[15px] leading-relaxed text-[#E3DDD0]/90 sm:mt-6 sm:text-lg"
             style={{ animationDelay: '220ms' }}
           >
             Because some people make life more beautiful simply by being part of it. I have
@@ -62,13 +62,13 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onOpenSurprise }) 
           </p>
 
           <div
-            className="animate-fade-in-up mt-10 flex flex-col items-center gap-4 sm:flex-row lg:items-start"
+            className="animate-fade-in-up mt-7 flex w-full flex-col items-center gap-4 sm:mt-10 sm:w-auto sm:flex-row lg:items-start"
             style={{ animationDelay: '340ms' }}
           >
             <button
               type="button"
               onClick={onOpenSurprise}
-              className="animate-glow-pulse group relative inline-flex min-h-[54px] items-center justify-center rounded-full border border-[#F0D9A8]/70 bg-gradient-to-b from-[#E5C27A] to-[#C69C4E] px-8 py-3.5 text-sm font-semibold tracking-wide text-[#17120A] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#F0D390] hover:to-[#D4AA5B] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0D9A8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#041A13] whitespace-nowrap cursor-pointer"
+              className="animate-glow-pulse group relative inline-flex min-h-[52px] w-full max-w-xs items-center justify-center rounded-full border border-[#F0D9A8]/70 bg-gradient-to-b from-[#E5C27A] to-[#C69C4E] px-5 py-3 text-center text-[13px] font-semibold leading-snug tracking-wide text-[#17120A] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#F0D390] hover:to-[#D4AA5B] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0D9A8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#041A13] sm:min-h-[54px] sm:w-auto sm:max-w-none sm:px-8 sm:py-3.5 sm:text-sm cursor-pointer"
             >
               Open Your Christmas Surprise 🎁
             </button>
@@ -80,7 +80,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onOpenSurprise }) 
           className="animate-soft-fade order-1 flex flex-col items-center lg:order-2 lg:col-span-6"
           style={{ animationDelay: '160ms' }}
         >
-          <div className="relative w-full max-w-[460px] lg:max-w-none">
+          <div className="relative w-full max-w-[360px] sm:max-w-[460px] lg:max-w-none">
             {/* Soft warm halo behind the 3D tree */}
             <div
               aria-hidden="true"
@@ -90,8 +90,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onOpenSurprise }) 
                   'radial-gradient(circle, rgba(217,181,111,0.22) 0%, rgba(16,81,55,0.12) 45%, transparent 72%)',
               }}
             />
-            <ChristmasTree3D heightClass="h-[360px] sm:h-[460px] lg:h-[560px]" />
-            <p className="mt-1 text-center text-xs tracking-[0.2em] text-[#D9B56F]/75 uppercase">
+            <ChristmasTree3D heightClass="h-[290px] sm:h-[440px] lg:h-[560px]" />
+            <p className="mt-1 text-center text-[10px] tracking-[0.2em] text-[#D9B56F]/75 uppercase sm:text-xs">
               Drag to turn the tree
             </p>
           </div>

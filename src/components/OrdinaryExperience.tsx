@@ -37,39 +37,39 @@ export const OrdinaryExperience: React.FC<OrdinaryExperienceProps> = ({
 
       <section
         aria-label="Personalized Christmas Greeting"
-        className="relative z-20 mx-auto max-w-6xl px-6 sm:px-8"
+        className="relative z-20 mx-auto max-w-6xl px-4 sm:px-8"
       >
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left: Personalized editorial greeting */}
           <div className="animate-fade-in-up lg:col-span-7">
-            <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#D9B56F]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#D9B56F] sm:text-xs sm:tracking-[0.26em]">
               {variation.tagline}
             </p>
             <h1
-              className="mt-4 font-display font-medium leading-[1.1] text-[#FAF5EB]"
-              style={{ fontSize: 'clamp(2.35rem, 4.6vw, 4rem)' }}
+              className="mt-3.5 font-display font-medium leading-[1.1] text-[#FAF5EB] sm:mt-4"
+              style={{ fontSize: 'clamp(2rem, 4.8vw, 4rem)' }}
             >
               Merry Christmas, {recipientName}! 🎄
             </h1>
 
-            <div className="mt-7 space-y-5 font-display text-xl leading-[1.72] text-[#EBE4D6] sm:text-[1.4rem]">
+            <div className="mt-6 space-y-4 font-display text-[1.15rem] leading-[1.7] text-[#EBE4D6] sm:mt-7 sm:space-y-5 sm:text-[1.4rem] sm:leading-[1.72]">
               {variation.paragraphs.map((p, i) => (
                 <p key={`${variation.id}-${i}`}>{p}</p>
               ))}
             </div>
 
-            <p className="mt-7 font-display text-2xl font-medium italic text-[#F0D9A8] sm:text-[1.65rem]">
+            <p className="mt-6 font-display text-xl font-medium italic text-[#F0D9A8] sm:mt-7 sm:text-[1.65rem]">
               {variation.closing}
             </p>
 
             {/* Clean unboxed typographic blessings grid (zero pills!) */}
-            <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-[#D9B56F]/22 pt-6 sm:grid-cols-3">
+            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-[#D9B56F]/22 pt-5 sm:mt-9 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-3 sm:pt-6">
               {variation.blessings.map((blessing) => (
                 <div
                   key={blessing}
-                  className="text-xs font-medium tracking-wide text-[#E3DDD0]/90 sm:text-sm"
+                  className="text-xs font-medium leading-snug tracking-wide text-[#E3DDD0]/90 sm:text-sm"
                 >
-                  <span className="mr-2 text-[#D9B56F]" aria-hidden="true">
+                  <span className="mr-1.5 text-[#D9B56F] sm:mr-2" aria-hidden="true">
                     ·
                   </span>
                   {blessing}
@@ -77,7 +77,7 @@ export const OrdinaryExperience: React.FC<OrdinaryExperienceProps> = ({
               ))}
             </div>
 
-            <div className="mt-8">
+            <div className="mt-7 sm:mt-8">
               <button
                 type="button"
                 onClick={handleNextVariation}
@@ -91,9 +91,9 @@ export const OrdinaryExperience: React.FC<OrdinaryExperienceProps> = ({
 
           {/* Right: Interactive 3D Christmas Tree */}
           <div className="animate-soft-fade lg:col-span-5">
-            <div className="mx-auto max-w-[420px]">
-              <ChristmasTree3D heightClass="h-[360px] sm:h-[440px] lg:h-[500px]" />
-              <p className="mt-1 text-center text-[11px] uppercase tracking-[0.2em] text-[#D9B56F]/70">
+            <div className="mx-auto max-w-[340px] sm:max-w-[420px]">
+              <ChristmasTree3D heightClass="h-[290px] sm:h-[440px] lg:h-[500px]" />
+              <p className="mt-1 text-center text-[10px] uppercase tracking-[0.2em] text-[#D9B56F]/70 sm:text-[11px]">
                 Drag to turn the tree
               </p>
             </div>

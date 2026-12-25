@@ -120,8 +120,8 @@ export const SpecialExperience: React.FC<SpecialExperienceProps> = ({
             i === 0
               ? 'font-display text-2xl font-semibold text-[#1F1A14] sm:text-3xl'
               : isShortThankYou
-                ? 'font-display text-3xl font-semibold italic text-[#7A1E24] sm:text-4xl py-1'
-                : 'font-display text-[1.22rem] leading-[1.78] text-[#2A231B] sm:text-[1.34rem]'
+                ? 'font-display text-2xl font-semibold italic text-[#7A1E24] sm:text-4xl py-1'
+                : 'font-display text-[1.12rem] leading-[1.7] text-[#2A231B] sm:text-[1.34rem] sm:leading-[1.78]'
           }
         >
           {shown}
@@ -305,7 +305,7 @@ export const SpecialExperience: React.FC<SpecialExperienceProps> = ({
           <button
             type="button"
             onClick={handleOpenEnvelope}
-            className="animate-glow-pulse mt-9 inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full border border-[#F0D9A8]/75 bg-gradient-to-b from-[#E5C27A] to-[#C69C4E] px-9 py-3.5 text-sm font-semibold tracking-wide text-[#17120A] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap cursor-pointer"
+            className="animate-glow-pulse mt-8 inline-flex min-h-[52px] w-full max-w-xs items-center justify-center gap-2 rounded-full border border-[#F0D9A8]/75 bg-gradient-to-b from-[#E5C27A] to-[#C69C4E] px-6 py-3 text-center text-[13px] font-semibold leading-snug tracking-wide text-[#17120A] transition-all duration-200 hover:-translate-y-0.5 sm:mt-9 sm:min-h-[54px] sm:w-auto sm:max-w-none sm:px-9 sm:py-3.5 sm:text-sm cursor-pointer"
           >
             <span>Open Your Letter ❤️</span>
           </button>
@@ -327,13 +327,13 @@ export const SpecialExperience: React.FC<SpecialExperienceProps> = ({
         }}
       />
 
-      <article className="relative z-20 mx-auto max-w-3xl px-5 sm:px-8">
+      <article className="relative z-20 mx-auto max-w-3xl px-4 sm:px-8">
         {/* Letter parchment container */}
-        <div className="animate-fade-in-up parchment-texture relative overflow-hidden rounded-3xl border border-[#D9B56F]/55 px-7 py-12 shadow-[0_38px_100px_rgba(0,0,0,0.52)] sm:px-14 sm:py-16">
+        <div className="animate-fade-in-up parchment-texture relative overflow-hidden rounded-3xl border border-[#D9B56F]/55 px-5 py-9 shadow-[0_38px_100px_rgba(0,0,0,0.52)] sm:px-14 sm:py-16">
           {/* Fine antique inner border */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-4 rounded-2xl border border-[#B38E47]/28 sm:inset-5"
+            className="pointer-events-none absolute inset-2.5 rounded-2xl border border-[#B38E47]/28 sm:inset-5"
           />
 
           <div className="relative">
@@ -375,12 +375,12 @@ export const SpecialExperience: React.FC<SpecialExperienceProps> = ({
         </div>
 
         {/* Button to reveal second emotional surprise */}
-        <div className="mt-12 text-center">
+        <div className="mt-10 text-center sm:mt-12">
           {!showFinalSurprise && (
             <button
               type="button"
               onClick={handleRevealFinalSurprise}
-              className="animate-glow-pulse inline-flex min-h-[56px] items-center justify-center rounded-full border border-[#F0D9A8]/75 bg-gradient-to-b from-[#E5C27A] to-[#C69C4E] px-9 py-4 text-sm font-semibold tracking-wide text-[#17120A] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap cursor-pointer"
+              className="animate-glow-pulse inline-flex min-h-[52px] w-full max-w-xs items-center justify-center rounded-full border border-[#F0D9A8]/75 bg-gradient-to-b from-[#E5C27A] to-[#C69C4E] px-6 py-3.5 text-center text-[13px] font-semibold leading-snug tracking-wide text-[#17120A] transition-all duration-200 hover:-translate-y-0.5 sm:min-h-[56px] sm:w-auto sm:max-w-none sm:px-9 sm:py-4 sm:text-sm cursor-pointer"
             >
               There&apos;s One More Thing... ❤️
             </button>
@@ -389,8 +389,8 @@ export const SpecialExperience: React.FC<SpecialExperienceProps> = ({
 
         {/* Second Emotional Message + Dedicated Animated 3D Card */}
         {showFinalSurprise && (
-          <div id="final-surprise-message" className="mt-12 space-y-12 animate-fade-in-up">
-            <div className="rounded-3xl border border-[#D9B56F]/35 bg-gradient-to-b from-[#0A3024] to-[#061F17] px-7 py-12 text-center shadow-[0_28px_80px_rgba(0,0,0,0.45)] sm:px-14 sm:py-16">
+          <div id="final-surprise-message" className="mt-10 space-y-10 sm:mt-12 sm:space-y-12 animate-fade-in-up">
+            <div className="rounded-3xl border border-[#D9B56F]/35 bg-gradient-to-b from-[#0A3024] to-[#061F17] px-5 py-9 text-center shadow-[0_28px_80px_rgba(0,0,0,0.45)] sm:px-14 sm:py-16">
               <Heart
                 className="mx-auto h-7 w-7 text-[#E6C57D]"
                 fill="rgba(217,181,111,0.28)"
@@ -422,21 +422,21 @@ export const SpecialExperience: React.FC<SpecialExperienceProps> = ({
 
             {/* Dedicated Animated Christmas Card featuring live 3D Tree */}
             <PerspectiveCard3D maxTilt={4} showGlare={true} className="rounded-3xl">
-              <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-[#D9B56F]/40 bg-[#051F17] p-6 shadow-[0_32px_85px_rgba(0,0,0,0.52)] sm:p-10 md:grid-cols-12">
+              <div className="grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-[#D9B56F]/40 bg-[#051F17] p-5 shadow-[0_32px_85px_rgba(0,0,0,0.52)] sm:gap-8 sm:p-10 md:grid-cols-12">
                 <div className="md:col-span-6">
                   <ChristmasTree3D
-                    heightClass="h-[320px] sm:h-[380px]"
+                    heightClass="h-[270px] sm:h-[360px]"
                     warmAccent={true}
                   />
-                  <p className="text-center text-[11px] uppercase tracking-[0.2em] text-[#D9B56F]/70">
+                  <p className="text-center text-[10px] uppercase tracking-[0.2em] text-[#D9B56F]/70 sm:text-[11px]">
                     Drag to turn the tree
                   </p>
                 </div>
                 <div className="space-y-4 text-center md:col-span-6 md:text-left">
-                  <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#D9B56F]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#D9B56F] sm:text-xs sm:tracking-[0.26em]">
                     Dedicated Keepsake Card
                   </p>
-                  <h3 className="font-display text-4xl font-semibold leading-tight text-[#FAF5EB] sm:text-5xl">
+                  <h3 className="font-display text-3xl font-semibold leading-tight text-[#FAF5EB] sm:text-5xl">
                     Merry Christmas, My Special Person
                   </h3>
                   <p className="font-display text-xl italic leading-relaxed text-[#E9D7B2]">

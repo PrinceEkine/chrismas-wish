@@ -40,7 +40,7 @@ export const NameEntryScreen: React.FC<NameEntryScreenProps> = ({
 
   return (
     <section
-      className="relative flex min-h-svh w-full items-center justify-center px-6 py-24"
+      className="relative flex min-h-svh w-full items-center justify-center px-4 py-20 sm:px-6 sm:py-24"
       aria-label="Personalize your Christmas surprise"
     >
       {/* Quiet emerald ambient backdrop */}
@@ -55,9 +55,9 @@ export const NameEntryScreen: React.FC<NameEntryScreenProps> = ({
 
       <div className="relative z-20 mx-auto w-full max-w-xl animate-fade-in-up">
         <PerspectiveCard3D maxTilt={4} showGlare={true} className="rounded-3xl">
-          <div className="rounded-3xl border border-[#D9B56F]/25 bg-[#07241B]/95 px-7 py-10 text-center shadow-[0_32px_90px_rgba(0,0,0,0.48)] sm:px-12 sm:py-14">
+          <div className="rounded-3xl border border-[#D9B56F]/25 bg-[#07241B]/95 px-5 py-8 text-center shadow-[0_32px_90px_rgba(0,0,0,0.48)] sm:px-12 sm:py-14">
             {/* Heirloom ornament crest */}
-            <div className="mx-auto mb-7 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-[#D9B56F]/45 shadow-[0_12px_36px_rgba(0,0,0,0.4)]">
+            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-[#D9B56F]/45 shadow-[0_12px_36px_rgba(0,0,0,0.4)] sm:mb-7 sm:h-24 sm:w-24">
               {imgOk ? (
                 <img
                   src={ASSETS.goldOrnament}
@@ -73,13 +73,13 @@ export const NameEntryScreen: React.FC<NameEntryScreenProps> = ({
               )}
             </div>
 
-            <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#D9B56F]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#D9B56F] sm:text-xs sm:tracking-[0.26em]">
               Personal Invitation
             </p>
 
             <h2
-              className="mt-4 font-display font-medium leading-[1.15] text-[#FAF5EB]"
-              style={{ fontSize: 'clamp(1.95rem, 3.6vw, 2.75rem)' }}
+              className="mt-3.5 font-display font-medium leading-[1.15] text-[#FAF5EB] sm:mt-4"
+              style={{ fontSize: 'clamp(1.8rem, 5vw, 2.75rem)' }}
             >
               First things first... what should I call you?
             </h2>
@@ -92,7 +92,7 @@ export const NameEntryScreen: React.FC<NameEntryScreenProps> = ({
               key={shakeKey}
               onSubmit={handleSubmit}
               noValidate
-              className={`mt-8 flex flex-col gap-4 ${error ? 'animate-shake' : ''}`}
+              className={`mt-7 flex flex-col gap-3.5 sm:mt-8 sm:gap-4 ${error ? 'animate-shake' : ''}`}
             >
               <div className="text-left">
                 <label htmlFor="visitor-name" className="sr-only">
@@ -112,7 +112,7 @@ export const NameEntryScreen: React.FC<NameEntryScreenProps> = ({
                   maxLength={80}
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? 'name-error' : undefined}
-                  className={`h-14 w-full rounded-full border bg-[#041912] px-6 text-center font-display text-xl text-[#FAF5EB] placeholder:text-[#98A49B] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#D9B56F]/60 ${
+                  className={`h-13 w-full rounded-full border bg-[#041912] px-4 text-center font-display text-lg text-[#FAF5EB] placeholder:text-[#98A49B] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#D9B56F]/60 sm:h-14 sm:px-6 sm:text-xl ${
                     error
                       ? 'border-[#D95B63] ring-1 ring-[#D95B63]/40'
                       : 'border-[#D9B56F]/35 hover:border-[#D9B56F]/60'
@@ -131,10 +131,10 @@ export const NameEntryScreen: React.FC<NameEntryScreenProps> = ({
 
               <button
                 type="submit"
-                className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full border border-[#F0D9A8]/70 bg-gradient-to-b from-[#E5C27A] to-[#C69C4E] px-8 py-3.5 text-sm font-semibold tracking-wide text-[#17120A] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#F0D390] hover:to-[#D4AA5B] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0D9A8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07241B] whitespace-nowrap cursor-pointer"
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-1.5 rounded-full border border-[#F0D9A8]/70 bg-gradient-to-b from-[#E5C27A] to-[#C69C4E] px-4 py-3 text-center text-[13px] font-semibold leading-snug tracking-wide text-[#17120A] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#F0D390] hover:to-[#D4AA5B] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0D9A8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07241B] sm:min-h-[54px] sm:gap-2 sm:px-8 sm:py-3.5 sm:text-sm cursor-pointer"
               >
                 <span>Unwrap My Christmas Surprise 🎁</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <ArrowRight className="hidden h-4 w-4 shrink-0 sm:inline-block" aria-hidden="true" />
               </button>
             </form>
 

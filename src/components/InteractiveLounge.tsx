@@ -222,7 +222,7 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
   };
 
   return (
-    <div className="relative z-20 mx-auto max-w-6xl space-y-28 px-6 pt-20 pb-24 sm:px-8 sm:space-y-32">
+    <div className="relative z-20 mx-auto max-w-6xl space-y-20 px-4 pt-14 pb-20 sm:space-y-32 sm:px-8 sm:pt-20 sm:pb-24">
       {/* SECTION 1: Animated Gift Boxes */}
       <section aria-labelledby="gifts-heading">
         <div className="mx-auto max-w-2xl text-center">
@@ -358,11 +358,11 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
           </p>
         </div>
 
-        <div className="mt-12 rounded-3xl border border-[#D9B56F]/20 bg-[#07241B]/90 px-4 pt-6 pb-12 sm:px-10">
+        <div className="mt-10 rounded-3xl border border-[#D9B56F]/20 bg-[#07241B]/90 px-3 pt-5 pb-9 sm:mt-12 sm:px-10 sm:pt-6 sm:pb-12">
           {/* Hanging garland line */}
           <div className="mx-auto h-px max-w-4xl bg-gradient-to-r from-transparent via-[#D9B56F]/50 to-transparent" />
 
-          <div className="mx-auto flex max-w-4xl flex-wrap items-start justify-center gap-6 sm:gap-10">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-start justify-center gap-3 sm:gap-10">
             {INTERACTIVE_ORNAMENTS.map((orn, idx) => {
               const isSelected = orn.id === activeOrnamentId;
               return (
@@ -383,7 +383,7 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
                   />
                   {/* Bauble sphere */}
                   <span
-                    className={`animate-sway relative block h-16 w-16 rounded-full transition-all duration-300 sm:h-20 sm:w-20 ${
+                    className={`animate-sway relative block h-14 w-14 rounded-full transition-all duration-300 sm:h-20 sm:w-20 ${
                       isSelected
                         ? 'scale-110 ring-2 ring-[#F0D9A8]/80 shadow-[0_0_32px_rgba(240,217,168,0.52)]'
                         : 'opacity-85 group-hover:scale-105 group-hover:opacity-100'
@@ -481,22 +481,22 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
                     }}
                   />
                   {/* Inner gold hairline frame */}
-                  <div className="absolute inset-9 flex flex-col items-center justify-center border border-[#D9B56F]/55 px-6 text-center sm:inset-11">
-                    <span className="h-2 w-2 rounded-full bg-[#D9B56F]" aria-hidden="true" />
-                    <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.26em] text-[#E8C988]">
+                  <div className="absolute inset-5 flex flex-col items-center justify-center border border-[#D9B56F]/55 px-4 text-center sm:inset-10 sm:px-6">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D9B56F] sm:h-2 sm:w-2" aria-hidden="true" />
+                    <p className="mt-3 text-[9px] font-medium uppercase tracking-[0.22em] text-[#E8C988] sm:mt-4 sm:text-[10px] sm:tracking-[0.26em]">
                       A Personal Christmas Wish
                     </p>
-                    <h3 className="mt-5 font-display text-3xl font-semibold leading-tight text-[#FAF5EB] sm:text-4xl">
+                    <h3 className="mt-3 font-display text-2xl font-semibold leading-tight text-[#FAF5EB] sm:mt-5 sm:text-4xl">
                       {activeCard.headline}
                     </h3>
-                    <p className="mt-2 font-display text-2xl italic text-[#F0D495] sm:text-3xl">
+                    <p className="mt-1.5 font-display text-xl italic text-[#F0D495] sm:mt-2 sm:text-3xl">
                       {recipientName}
                     </p>
-                    <div className="my-5 h-px w-12 bg-[#D9B56F]/60" aria-hidden="true" />
-                    <p className="font-display text-lg leading-relaxed text-[#F2ECE0] sm:text-xl">
+                    <div className="my-3.5 h-px w-10 bg-[#D9B56F]/60 sm:my-5 sm:w-12" aria-hidden="true" />
+                    <p className="font-display text-[15px] leading-relaxed text-[#F2ECE0] sm:text-xl">
                       {cardBody}
                     </p>
-                    <p className="mt-7 text-[10px] uppercase tracking-[0.24em] text-[#D9B56F]">
+                    <p className="mt-4 text-[9px] uppercase tracking-[0.2em] text-[#D9B56F] sm:mt-7 sm:text-[10px] sm:tracking-[0.24em]">
                       {isSpecial ? 'With Genuine Appreciation · 2026' : 'Christmas 2026'}
                     </p>
                   </div>
@@ -524,7 +524,7 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
 
           {/* Right: Write Your Christmas Wish */}
           <div className="lg:col-span-6 lg:pt-12">
-            <div className="rounded-3xl border border-[#D9B56F]/25 bg-[#07241B]/95 p-7 sm:p-10">
+            <div className="rounded-3xl border border-[#D9B56F]/25 bg-[#07241B]/95 p-5 sm:p-10">
               <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#D9B56F]">
                 Wish Book
               </p>
@@ -608,15 +608,15 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
       {/* SECTION 4: Share & Replay */}
       <section
         aria-labelledby="share-heading"
-        className="rounded-3xl border border-[#D9B56F]/25 bg-gradient-to-b from-[#0A3024] to-[#061F17] px-7 py-12 text-center sm:px-14 sm:py-16"
+        className="rounded-3xl border border-[#D9B56F]/25 bg-gradient-to-b from-[#0A3024] to-[#061F17] px-5 py-10 text-center sm:px-14 sm:py-16"
       >
-        <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#D9B56F]">
+        <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#D9B56F] sm:text-xs sm:tracking-[0.26em]">
           Spread the Warmth
         </p>
         <h2
           id="share-heading"
           className="mt-3 font-display font-medium text-[#FAF5EB]"
-          style={{ fontSize: 'clamp(1.95rem, 3.6vw, 2.9rem)' }}
+          style={{ fontSize: 'clamp(1.8rem, 4.2vw, 2.9rem)' }}
         >
           Send This Surprise to Someone You Love
         </h2>
@@ -625,13 +625,13 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
           their own personalized Christmas greeting.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
           <button
             type="button"
             onClick={handleNativeShare}
-            className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-[#F0D9A8]/70 bg-gradient-to-b from-[#E5C27A] to-[#C69C4E] px-7 py-3 text-sm font-semibold text-[#17120A] transition-all hover:-translate-y-0.5 whitespace-nowrap cursor-pointer"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#F0D9A8]/70 bg-gradient-to-b from-[#E5C27A] to-[#C69C4E] px-7 py-3 text-sm font-semibold text-[#17120A] transition-all hover:-translate-y-0.5 sm:min-h-[50px] sm:w-auto cursor-pointer"
           >
-            <Share2 className="h-4 w-4" aria-hidden="true" />
+            <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Share Surprise</span>
           </button>
 
@@ -639,21 +639,21 @@ export const InteractiveLounge: React.FC<InteractiveLoungeProps> = ({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-[#D9B56F]/40 bg-[#0E3A2B] px-6 py-3 text-sm font-medium text-[#FAF5EB] transition-all hover:border-[#D9B56F] hover:bg-[#144B38] whitespace-nowrap"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#D9B56F]/40 bg-[#0E3A2B] px-6 py-3 text-sm font-medium text-[#FAF5EB] transition-all hover:border-[#D9B56F] hover:bg-[#144B38] sm:min-h-[50px] sm:w-auto"
           >
-            <MessageCircle className="h-4 w-4 text-[#D9B56F]" aria-hidden="true" />
+            <MessageCircle className="h-4 w-4 shrink-0 text-[#D9B56F]" aria-hidden="true" />
             <span>Send on WhatsApp</span>
           </a>
 
           <button
             type="button"
             onClick={handleCopyLink}
-            className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-[#D9B56F]/30 bg-transparent px-6 py-3 text-sm font-medium text-[#E3DDD0] transition-all hover:border-[#D9B56F] hover:text-[#FAF5EB] whitespace-nowrap cursor-pointer"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#D9B56F]/30 bg-transparent px-6 py-3 text-sm font-medium text-[#E3DDD0] transition-all hover:border-[#D9B56F] hover:text-[#FAF5EB] sm:min-h-[50px] sm:w-auto cursor-pointer"
           >
             {shareFeedback.includes('copied') ? (
-              <Check className="h-4 w-4 text-[#D9B56F]" aria-hidden="true" />
+              <Check className="h-4 w-4 shrink-0 text-[#D9B56F]" aria-hidden="true" />
             ) : (
-              <Copy className="h-4 w-4" aria-hidden="true" />
+              <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
             )}
             <span>Copy Link</span>
           </button>
