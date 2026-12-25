@@ -1,0 +1,6 @@
+{
+  "name": "Christmas Surprise — Personalized Holiday Wishes",
+  "description": "A warm, interactive Christmas wishes experience with personalized greetings, animated gifts, glowing ornaments, music, and shareable holiday cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
